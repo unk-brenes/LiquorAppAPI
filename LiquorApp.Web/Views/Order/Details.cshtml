@@ -1,0 +1,40 @@
+@model LiquorApp.Domain.Entities.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h1>Order Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Order ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Customer ID</dt>
+        <dd class="col-sm-9">@Model.CustomerId</dd>
+
+        <dt class="col-sm-3">Product ID</dt>
+        <dd class="col-sm-9">@Model.ProductId</dd>
+
+        <dt class="col-sm-3">Quantity</dt>
+        <dd class="col-sm-9">@Model.Quantity</dd>
+
+        <dt class="col-sm-3">Sub Total</dt>
+        <dd class="col-sm-9">@Model.SubTotal.ToString("C")</dd>
+
+        <dt class="col-sm-3">Total (Tax & Discounts applied)</dt>
+        <dd class="col-sm-9">@Model.Total.ToString("C")</dd>
+
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">@Model.Status</dd>
+
+        <dt class="col-sm-3">Order Date</dt>
+        <dd class="col-sm-9">@Model.OrderDate.ToString("g")</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Update Status</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

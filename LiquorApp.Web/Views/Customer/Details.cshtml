@@ -1,0 +1,37 @@
+@model LiquorApp.Domain.Entities.Customer
+
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<h1>Customer Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">Last Name</dt>
+        <dd class="col-sm-9">@Model.LastName</dd>
+
+        <dt class="col-sm-3">Second Last Name</dt>
+        <dd class="col-sm-9">@Model.SecondLastName</dd>
+
+        <dt class="col-sm-3">Total Purchase History</dt>
+        <dd class="col-sm-9">@Model.TotalPurchaseHistory.ToString("C")</dd>
+
+        <dt class="col-sm-3">Last Year Purchase Amount</dt>
+        <dd class="col-sm-9">@Model.LastYearPurchaseAmount.ToString("C")</dd>
+
+        <dt class="col-sm-3">Last 6 Months Purchase Amount</dt>
+        <dd class="col-sm-9">@Model.Last6MonthsPurchaseAmount.ToString("C")</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

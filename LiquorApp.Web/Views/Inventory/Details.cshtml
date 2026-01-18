@@ -1,0 +1,37 @@
+@model LiquorApp.Domain.Entities.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h1>Product Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Price</dt>
+        <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+        <dt class="col-sm-3">Stock Quantity</dt>
+        <dd class="col-sm-9">@Model.StockQuantity</dd>
+
+        <dt class="col-sm-3">Warehouse ID</dt>
+        <dd class="col-sm-9">@Model.WarehouseId</dd>
+
+        <dt class="col-sm-3">Arrival Date</dt>
+        <dd class="col-sm-9">@Model.ArrivalDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Expiration Date</dt>
+        <dd class="col-sm-9">@Model.ExpirationDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Liquor Type</dt>
+        <dd class="col-sm-9">@Model.LiquorType</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

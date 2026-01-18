@@ -1,0 +1,53 @@
+@model IEnumerable<LiquorApp.Domain.Entities.Product>
+
+@{
+    ViewData["Title"] = "Inventory List";
+}
+
+<h1>Liquor Inventory</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Add New Product</a>
+</p>
+
+<form method="get" asp-action="Index" class="form-inline my-2 my-lg-0">
+    <div class="input-group">
+        <input class="form-control" type="search" placeholder="Search products..." aria-label="Search" name="searchString">
+        <div class="input-group-append">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Warehouse</th>
+            <th>Arrival Date</th>
+            <th>Exp. Date</th>
+            <th>Liquor Type</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Price.ToString("C")</td>
+            <td>@item.StockQuantity</td>
+            <td>@item.WarehouseId</td>
+            <td>@item.ArrivalDate.ToShortDateString()</td>
+            <td>@item.ExpirationDate.ToShortDateString()</td>
+            <td>@item.LiquorType</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
